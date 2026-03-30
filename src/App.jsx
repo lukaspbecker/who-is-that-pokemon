@@ -6,6 +6,7 @@ function App() {
   const [lastId, setLastId] = useState(null);
   const [loading, setLoading] = useState(false);
   const [imageLoading, setImageLoading] = useState(false);
+  const [revealed, setRevealed] = useState(false);
 
   const getRandomPokemon = () => {
     let id = Math.floor(Math.random() * 151) + 1;
@@ -16,6 +17,7 @@ function App() {
 
     setLoading(true);
     setImageLoading(true);
+    setRevealed(false);
 
     fetch(`https://pokeapi.co/api/v2/pokemon/${id}`)
       .then((res) => res.json())
@@ -30,6 +32,10 @@ function App() {
         setLoading(false);
         setImageLoading(false);
       });
+  };
+
+  const revealPokemon = () => {
+  setRevealed(true);
   };
 
   return (
@@ -48,6 +54,7 @@ function App() {
             key={pokemon.id}
             src={pokemon.sprites.front_default}
             alt={pokemon.name}
+            className={revealed ? "revealed": "silhouette"}
             onLoad={() => {
               setLoading(false);
               setImageLoading(false);
@@ -59,7 +66,13 @@ function App() {
             }}
           />
 
-          <p>{pokemon.name}</p>
+          <div>
+            <button onClick={revealPokemon} disabled={imageLoading}>
+              Reveal
+            </button>
+          </div>
+
+          {revealed && <p>{pokemon.name}</p>}
         </div>
       )}
     </div>

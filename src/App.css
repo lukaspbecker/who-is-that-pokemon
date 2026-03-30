@@ -23,3 +23,11 @@ button:disabled {
   width: 200px;
   image-rendering: pixelated;
 }
+
+.silhouette {
+  filter: brightness(0);
+}
+
+.revealed {
+  filter: brightness(1);
+}
